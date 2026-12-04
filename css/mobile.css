@@ -1,0 +1,258 @@
+/* ==========================================================================
+   Mobile layer — loaded last, phone only.
+
+   The desktop/tablet build keeps its own rules. Everything here is scoped to
+   phones: narrow screens, and short landscape screens with a coarse pointer
+   (a rotated phone is wider than 760px but still a phone).
+   ========================================================================== */
+
+@media (max-width: 760px), (max-height: 520px) and (pointer: coarse) {
+    :root {
+        --safe-top: env(safe-area-inset-top, 0px);
+        --safe-right: env(safe-area-inset-right, 0px);
+        --safe-bottom: env(safe-area-inset-bottom, 0px);
+        --safe-left: env(safe-area-inset-left, 0px);
+        /* The taskbar's height includes the home-indicator inset, so windows
+           and menus still stop above it. */
+        --taskbar-h: calc(56px + var(--safe-bottom));
+        --titlebar-h: 48px;
+    }
+
+    /* ---------- Shell ---------------------------------------------------- */
+
+    .desktop {
+        height: 100dvh;
+    }
+    .desktop-icons {
+        top: var(--safe-top);
+        left: var(--safe-left);
+        right: var(--safe-right);
+    }
+
+    .taskbar {
+        padding-left: calc(8px + var(--safe-left));
+        padding-right: calc(8px + var(--safe-right));
+        padding-bottom: var(--safe-bottom);
+    }
+    .start-btn {
+        width: 44px;
+        height: 44px;
+    }
+    .tray-btn {
+        width: 40px;
+        height: 40px;
+    }
+    .profile-btn {
+        width: 42px;
+        height: 42px;
+    }
+    .task-chip {
+        height: 40px;
+    }
+
+    .start-menu,
+    .lang-menu {
+        left: calc(8px + var(--safe-left));
+        right: calc(8px + var(--safe-right)) !important;
+        width: auto;
+        max-height: calc(100dvh - var(--taskbar-h) - var(--safe-top) - 20px);
+    }
+    .profile-card {
+        left: calc(8px + var(--safe-left));
+        max-height: calc(100dvh - var(--taskbar-h) - var(--safe-top) - 20px);
+        overflow-y: auto;
+    }
+    .modal {
+        max-height: calc(100dvh - 32px);
+        overflow-y: auto;
+    }
+
+    /* ---------- Windows -------------------------------------------------- */
+
+    .window,
+    .window.is-max {
+        top: var(--safe-top) !important;
+        left: var(--safe-left) !important;
+        width: calc(100vw - var(--safe-left) - var(--safe-right)) !important;
+        height: calc(100dvh - var(--taskbar-h) - var(--safe-top)) !important;
+        min-width: 0;
+        max-width: none;
+        max-height: none;
+    }
+    .window-bar {
+        height: var(--titlebar-h);
+        padding-left: calc(12px + var(--safe-left));
+        padding-right: calc(6px + var(--safe-right));
+    }
+    .win-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 15px;
+    }
+
+    /* iOS zooms a focused field under 16px and never zooms back out. */
+    .field,
+    .tabs-url,
+    .home-search input,
+    .start-search input,
+    .files-editor,
+    .notes-text,
+    .modal-input {
+        font-size: 16px;
+    }
+
+    .btn {
+        min-height: 42px;
+    }
+
+    /* ---------- Paint: canvas on top, tools in two panels below ---------- */
+
+    .paint-app {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        grid-template-rows: minmax(0, 1fr) 38%;
+        grid-template-areas:
+            "stage stage"
+            "left right";
+    }
+    .paint-stage {
+        grid-area: stage;
+        min-width: 0;
+        min-height: 0;
+        margin: 8px;
+    }
+    .paint-side {
+        grid-area: left;
+        width: auto;
+        min-height: 0;
+        padding: 8px;
+        gap: 10px;
+        border-right: 1px solid var(--line);
+        border-top: 1px solid var(--line);
+    }
+    .paint-side--right {
+        grid-area: right;
+        border-right: none;
+        border-left: 1px solid var(--line);
+    }
+    .paint-panel .panel-title {
+        margin-bottom: 6px;
+    }
+    .tool-grid,
+    .action-grid {
+        gap: 5px;
+    }
+    .tool-btn {
+        min-height: 44px;
+        padding: 6px 2px;
+        font-size: 10px;
+    }
+    .action-btn {
+        min-height: 42px;
+    }
+    .size-box {
+        height: 56px;
+    }
+    .custom-color {
+        margin-top: 8px;
+        padding: 5px 8px;
+    }
+    .swatch-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    /* ---------- Browser / YouTube: keep every control -------------------- */
+
+    .tabs-toolbar {
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 8px;
+    }
+    .tabs-url {
+        order: -1;
+        flex: 1 0 100%;
+        height: 42px;
+    }
+    .tabs-tool {
+        display: grid;
+        width: 40px;
+        height: 40px;
+    }
+    /* The old phone block hides these; restore them. */
+    .tabs-tool[data-act="back"],
+    .tabs-tool[data-act="forward"],
+    .tabs-tool[data-act="home"],
+    .tabs-tool[data-act="switch"] {
+        display: grid;
+    }
+    .tab-x {
+        width: 28px;
+        height: 28px;
+    }
+
+    /* ---------- Notes ---------------------------------------------------- */
+
+    .notes-app {
+        padding: 12px;
+        gap: 8px;
+    }
+    .notes-bar {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+    .notes-bar .btn {
+        flex: none;
+    }
+    .notes-bar .notes-voice {
+        grid-column: 1 / -1;
+    }
+
+    /* ---------- Files ---------------------------------------------------- */
+
+    .files-bar {
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 8px;
+    }
+    .files-path {
+        order: -1;
+        flex: 1 0 100%;
+        height: 36px;
+    }
+    .files-tool {
+        min-width: 40px;
+        height: 40px;
+    }
+    .files-place {
+        min-height: 40px;
+    }
+
+    /* ---------- Settings ------------------------------------------------- */
+
+    .settings-section {
+        padding: 14px 16px;
+    }
+    .wallpaper-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Landscape phones are wide: keep the canvas tall, stack the tools in one
+   column beside it instead of squeezing the canvas into 150px. */
+@media (max-height: 520px) and (orientation: landscape) and (pointer: coarse) {
+    .paint-app {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        grid-template-areas:
+            "stage left"
+            "stage right";
+    }
+    .paint-side {
+        border-top: none;
+    }
+    .paint-side--right {
+        border-top: 1px solid var(--line);
+        border-left: 1px solid var(--line);
+    }
+}

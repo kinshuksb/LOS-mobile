@@ -14,6 +14,10 @@ function iconNode(icon, className) {
     return el("span", { class: className, text: icon || "▣" });
 }
 
+/* A rotated phone is wider than 760px but still a phone. */
+const PHONE_QUERY = "(max-width: 760px), (max-height: 520px) and (pointer: coarse)";
+const isPhone = () => window.matchMedia(PHONE_QUERY).matches;
+
 export class WindowManager {
     constructor({ desktop, chips, onChange }) {
         this.desktop = desktop;
@@ -214,7 +218,7 @@ export class WindowManager {
 
         record.api = api;
 
-        if (app.full || window.innerWidth <= 760) {
+        if (app.full || isPhone()) {
             this.setMaximized(record, true);
         }
 
@@ -361,7 +365,7 @@ export class WindowManager {
             if (event.button !== 0) return;
             if (event.target.closest("button")) return;
             if (win.classList.contains("is-max")) return;
-            if (window.innerWidth <= 760) return;
+            if (isPhone()) return;
 
             const rect = win.getBoundingClientRect();
             const startX = event.clientX;
@@ -408,7 +412,7 @@ export class WindowManager {
         handle.addEventListener("pointerdown", (event) => {
             if (event.button !== 0) return;
             if (win.classList.contains("is-max")) return;
-            if (window.innerWidth <= 760) return;
+            if (isPhone()) return;
 
             event.preventDefault();
 

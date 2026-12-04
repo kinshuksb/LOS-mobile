@@ -6,7 +6,7 @@
    not a same-origin GET is left to the network.
    ========================================================================== */
 
-const VERSION = "2.0.3";
+const VERSION = "2.1.0";
 const CACHE = "linguaos-" + VERSION;
 
 const PRECACHE = [
@@ -23,6 +23,7 @@ const PRECACHE = [
     "css/apps/browser.css",
     "css/apps/settings.css",
     "css/apps/deadstop.css",
+    "css/mobile.css",
     "js/main.js",
     "js/core/config.js",
     "js/core/store.js",
